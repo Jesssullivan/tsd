@@ -238,6 +238,11 @@ bazel build //:pkg      # the npm package
 bazel test //...        # vitest, the two package smoke tests, the type check
 ```
 
+GloriousFlywheel runs the same targets for every pushed head and every open
+pull request, as the rows of `.github/lanes.json`. Each row posts one check
+run from the `gf-xoxd-ai` App. There is no GitHub Actions workflow.
+`docs/RELEASE.md` holds the steps that release a version.
+
 A consumer links the package with `bazel_dep(name = "tsd", version = "1.1.0")`
 and `npm_link_package(name = "node_modules/@tinyland/tsd", src = "@tsd//:pkg")`.
 The module has no registry entry, so the consumer pins a commit of this

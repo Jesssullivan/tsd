@@ -51,6 +51,8 @@ ts_project(
     out_dir = "build",
     root_dir = "src",
     tsconfig = ":tsconfig_build",
+    # Named here, not by a flag, so a consumer that builds @tsd//:pkg needs no rules_ts flag.
+    transpiler = "tsc",
     # NodeNext reads "type": "module" from package.json.
     deps = [
         ":node_modules/@types/node",
@@ -114,7 +116,10 @@ write_source_files(
 
 js_test(
     name = "dist_test",
-    args = ["$(rootpath :dist_tree)"],
+    args = [
+        "$(rootpath :dist_tree)",
+        "$(rootpath dist/index.js)",
+    ],
     data = [":dist_tree"] + glob(["dist/**"]),
     entry_point = "scripts/bazel/dist-check.mjs",
 )

@@ -20,7 +20,9 @@ function files(dir) {
 }
 
 const built = path.resolve(process.argv[2]);
-const committed = path.resolve('dist');
+// The second argument is dist/index.js, so the check finds dist/ from the runfiles
+// of this repository or of a module that depends on it.
+const committed = path.dirname(path.resolve(process.argv[3]));
 const a = files(built);
 const b = files(committed);
 const problems = [];

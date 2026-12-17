@@ -1,0 +1,24 @@
+{
+	"$comment": "GloriousFlywheel action plan (ActionPlan/v5) for tsd (TIN-9251, TIN-8889). GF's head work runs every row for every pushed head and every open pull request on its own scheduler and posts one check run per row. There is no GitHub Actions workflow. GF runs Bazel with --ignore_all_rc_files, so bazel_options repeats the one key-affecting line of .bazelrc.",
+	"schema_version": 5,
+	"actions": {
+		"test": {
+			"command": "test",
+			"targets": ["//:test", "//:dist_test", "//:pkg_test", "//:core_pkg_test"],
+			"capability": "rbe-linux-x86_64",
+			"result": {
+				"mode": "status-only"
+			},
+			"bazel_options": ["--@aspect_rules_ts//ts:skipLibCheck=always"]
+		},
+		"build": {
+			"command": "build",
+			"targets": ["//:pkg", "//:typecheck"],
+			"capability": "rbe-linux-x86_64",
+			"result": {
+				"mode": "status-only"
+			},
+			"bazel_options": ["--@aspect_rules_ts//ts:skipLibCheck=always"]
+		}
+	}
+}

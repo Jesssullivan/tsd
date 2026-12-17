@@ -6,8 +6,11 @@ common --registry=https://bcr.bazel.build
 test --test_output=errors
 
 # aspect_rules_ts: tsc type-checks and emits; a type error fails the build.
+# //:lib names transpiler = "tsc" itself. rules_ts requires this flag in the
+# root module only. GloriousFlywheel runs Bazel with --ignore_all_rc_files, so
+# every row of .github/lanes.json passes the same flag in bazel_options. Keep
+# the two in step, so a developer's action keys match the cell's.
 common --@aspect_rules_ts//ts:skipLibCheck=always
-common --@aspect_rules_ts//ts:default_to_tsc_transpiler
 
 # GloriousFlywheel cache settings come from the environment only.
 try-import %workspace%/.bazelrc.flywheel
