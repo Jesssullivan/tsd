@@ -75,9 +75,9 @@ bazel --ignore_all_rc_files --max_idle_secs=120 test \
 bazel --ignore_all_rc_files --max_idle_secs=120 shutdown
 ```
 
-Run it once with `.bazelversion` 8.2.1, tsd's own version, and once with
-the registry's `.bazelversion`. The registry's consumer check runs Bazel the
-same way, with no rc file and no flag. A consumer needs no rules_ts flag,
+Use the registry's `.bazelversion`, 9.2.0, which is also tsd's. The
+registry's consumer check runs Bazel the same way, with no rc file and no
+flag. A consumer needs no rules_ts flag,
 because `//:lib` names its transpiler.
 
 ## 4. Publish the GitHub release

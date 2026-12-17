@@ -230,7 +230,7 @@ provider call. translate-refine still sends one text per request.
 
 ## Build and test
 
-Bazel 8 with Bzlmod, rules_js and aspect_rules_ts. Every module comes from
+Bazel 9.2.0 with Bzlmod, rules_js and aspect_rules_ts. Every module comes from
 the Bazel Central Registry.
 
 ```sh
