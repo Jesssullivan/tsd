@@ -243,9 +243,16 @@ pull request, as the rows of `.github/lanes.json`. Each row posts one check
 run from the `gf-xoxd-ai` App. There is no GitHub Actions workflow.
 `docs/RELEASE.md` holds the steps that release a version.
 
-A consumer links the package with `bazel_dep(name = "tsd", version = "1.1.0")`
-and `npm_link_package(name = "node_modules/@tinyland/tsd", src = "@tsd//:pkg")`.
-The module has no registry entry, so the consumer pins a commit of this
+Both consumers today, latranslate and xoxd.ai, take the package as a pnpm
+git dependency pinned to a commit, as below. To move one, change the commit
+in its `package.json` and run `pnpm install` to relock. xoxd.ai's
+`scripts/check-bazel-npm-pin-parity.mjs` requires that specifier and forbids
+Bazel from also linking tsd.
+
+A future Bazel consumer links the package with
+`bazel_dep(name = "tsd", version = "1.1.0")` and
+`npm_link_package(name = "node_modules/@tinyland/tsd", src = "@tsd//:pkg")`.
+Until the module has a registry entry, that consumer pins a commit of this
 repository:
 
 ```starlark

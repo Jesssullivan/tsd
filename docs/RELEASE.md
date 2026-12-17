@@ -47,8 +47,11 @@ A shipped tag is never moved. A fix ships as 1.1.1.
 
 ## 3. Build the release asset
 
-The asset is `git archive` of the tag, without `archive/v0`. The command
-gives the same bytes on every run, so anyone can rebuild and compare it:
+The asset is `git archive` of the tag, without `archive/v0`. Two runs of
+this command on one host gave the same bytes. Another gzip build may give
+different bytes, so a rebuild elsewhere proves nothing alone. The download
+compare in step 4 is the guard: the uploaded asset must match the file built
+here.
 
 ```sh
 git archive --format=tar --prefix=tsd-1.1.0/ v1.1.0 -- . ':(exclude)archive' \
@@ -161,11 +164,21 @@ A developer runs the two GF rows with `just check` and `just
 immutability-gate` after `gf-reapi-credhelper login https://gf.xoxd.ai`.
 `node scripts/validate-registry.mjs` runs the static checks with no login.
 
-**Owner.** Merge the registry pull request.
+**Owner.** Merge the registry pull request. The registry's ruleset on
+`main` has no bypass, and only the owner can change it (TIN-9251 comment
+`6dd28d48`). So the merge is the owner's. Nobody weakens the ruleset to land
+this entry. No step here adds a hosted runner or an npm publish.
 
 ## 6. After the registry merge
 
-1. Point the README's "Build and test" section at the registry. A consumer
-   pins the registry to a commit in its `.bazelrc` and writes
-   `bazel_dep(name = "tsd", version = "1.1.0")` with no `git_override`.
-2. Post the tag, the asset digest and the registry pull request on TIN-9251.
+1. Move each consumer to the tag. latranslate and xoxd.ai take tsd as a
+   pnpm git dependency, `github:xoxd-ai/tsd#<sha>`, not as a `bazel_dep`.
+   Each changes `<sha>` in its `package.json` to the full commit of
+   `v1.1.0` and runs `pnpm install` to relock. xoxd.ai's
+   `scripts/check-bazel-npm-pin-parity.mjs` requires that specifier and
+   forbids Bazel from also linking tsd, so no Bazel change goes with it.
+2. Point the README's "Build and test" section at the registry for a future
+   Bazel consumer. That consumer pins the registry to a commit in its
+   `.bazelrc` and writes `bazel_dep(name = "tsd", version = "1.1.0")` with no
+   `git_override`.
+3. Post the tag, the asset digest and the registry pull request on TIN-9251.
