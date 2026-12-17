@@ -53,6 +53,11 @@ ts_project(
     tsconfig = ":tsconfig_build",
     # Named here, not by a flag, so a consumer that builds @tsd//:pkg needs no rules_ts flag.
     transpiler = "tsc",
+    # rules_ts runs its tsconfig validator from @npm_typescript//:copy_validator, a
+    # bazel_skylib copy_file whose action carries no-remote. GloriousFlywheel runs every
+    # action remotely and refuses it, and no admitted flag clears it. tsc still
+    # type-checks, and Bazel still fails a build whose declared outputs tsc did not write.
+    validate = False,
     # NodeNext reads "type": "module" from package.json.
     deps = [
         ":node_modules/@types/node",
