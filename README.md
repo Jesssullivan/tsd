@@ -230,7 +230,7 @@ provider call. translate-refine still sends one text per request.
 
 ## Build and test
 
-Bazel 8 with Bzlmod, rules_js and aspect_rules_ts. Every module comes from
+Bazel 9.2.0 with Bzlmod, rules_js and aspect_rules_ts. Every module comes from
 the Bazel Central Registry.
 
 ```sh
@@ -238,9 +238,21 @@ bazel build //:pkg      # the npm package
 bazel test //...        # vitest, the two package smoke tests, the type check
 ```
 
-A consumer links the package with `bazel_dep(name = "tsd", version = "1.1.0")`
-and `npm_link_package(name = "node_modules/@tinyland/tsd", src = "@tsd//:pkg")`.
-The module has no registry entry, so the consumer pins a commit of this
+GloriousFlywheel runs the same targets for every pushed head and every open
+pull request, as the rows of `.github/lanes.json`. Each row posts one check
+run from the `gf-xoxd-ai` App. There is no GitHub Actions workflow.
+`docs/RELEASE.md` holds the steps that release a version.
+
+Both consumers today, latranslate and xoxd.ai, take the package as a pnpm
+git dependency pinned to a commit, as below. To move one, change the commit
+in its `package.json` and run `pnpm install` to relock. xoxd.ai's
+`scripts/check-bazel-npm-pin-parity.mjs` requires that specifier and forbids
+Bazel from also linking tsd.
+
+A future Bazel consumer links the package with
+`bazel_dep(name = "tsd", version = "1.1.0")` and
+`npm_link_package(name = "node_modules/@tinyland/tsd", src = "@tsd//:pkg")`.
+Until the module has a registry entry, that consumer pins a commit of this
 repository:
 
 ```starlark
