@@ -50,6 +50,9 @@ rules_ts_ext.deps(
     name = "npm_typescript",
     # rules_ts 3.8.4 does not mirror TypeScript 6; the integrity is pnpm-lock.yaml's.
     ts_integrity = "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
-    ts_version_from = "//:package.json",
+    # Not ts_version_from: it writes the hash of package.json into MODULE.bazel.lock, so every
+    # npm bump would make the lock stale and GF would refuse both rows. test/version.test.ts
+    # holds this line to package.json.
+    ts_version = "6.0.3",
 )
 use_repo(rules_ts_ext, "npm_typescript")

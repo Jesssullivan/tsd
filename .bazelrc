@@ -3,6 +3,11 @@ startup --max_idle_secs=120
 common --enable_bzlmod
 common --registry=https://bcr.bazel.build
 
+# GloriousFlywheel refuses a stale MODULE.bazel.lock, so a local run does too. After a
+# change to MODULE.bazel, write the lock again and commit it:
+#   bazel --batch build --nobuild --lockfile_mode=update //...
+common --lockfile_mode=error
+
 test --test_output=errors
 
 # aspect_rules_ts: tsc type-checks and emits; a type error fails the build.

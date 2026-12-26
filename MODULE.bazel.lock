@@ -241,18 +241,16 @@
     "@@aspect_rules_ts+//ts:extensions.bzl%ext": {
       "general": {
         "bzlTransitiveDigest": "4hLeF3NY/LVWsP9wKaN0ZyBdgqoMAdyCAAf2i7MXBwU=",
-        "usagesDigest": "34J7l7+0bL9RXX6UcvW+y8sztBKlJdP7HceTWmEzDsw=",
+        "usagesDigest": "2dHLqVCd6xn9Dj8YveiAlLbdltoY4qL3Tz5guvvvayo=",
         "recordedInputs": [
           "REPO_MAPPING:aspect_rules_ts+,aspect_rules_ts aspect_rules_ts+",
-          "REPO_MAPPING:aspect_rules_ts+,bazel_tools bazel_tools",
-          "FILE:@@//package.json 8d047a2fe31c8ee1bf5844a8fa1ac53e34e9d4b119afcbbf5d673e2f486e53d7"
+          "REPO_MAPPING:aspect_rules_ts+,bazel_tools bazel_tools"
         ],
         "generatedRepoSpecs": {
           "npm_typescript": {
             "repoRuleId": "@@aspect_rules_ts+//ts/private:npm_repositories.bzl%http_archive_version",
             "attributes": {
-              "version": "",
-              "version_from": "@@//:package.json",
+              "version": "6.0.3",
               "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
               "urls": [
                 "https://registry.npmjs.org/typescript/-/typescript-{}.tgz"

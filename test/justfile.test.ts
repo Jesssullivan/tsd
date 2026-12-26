@@ -13,12 +13,13 @@ function recipe(name: string): { header: string; body: string[] } {
 	const header = new RegExp(`^${name}( [^:]*)?:`);
 	const starts = lines.flatMap((line, i) => (header.test(line) ? [i] : []));
 	expect(starts, `recipe ${name}`).toHaveLength(1);
+	const start = starts[0]!;
 	const body: string[] = [];
-	for (const line of lines.slice(starts[0] + 1)) {
+	for (const line of lines.slice(start + 1)) {
 		if (!/^\s/.test(line) || line.trim() === '') break;
 		body.push(line.trim());
 	}
-	return { header: lines[starts[0]], body };
+	return { header: lines[start]!, body };
 }
 
 it('TSD-067 just test asks GF for the rows and builds nothing on the host', () => {
@@ -49,9 +50,10 @@ it('TSD-069 test-local names exactly the targets of the GF rows', () => {
 	expect(calls).toHaveLength(2);
 	['test', 'build'].forEach((command, i) => {
 		const prefix = `cd {{quote(justfile_directory())}} && bazel --batch ${command} `;
-		expect(calls[i].startsWith(prefix), calls[i]).toBe(true);
+		const call = calls[i]!;
+		expect(call.startsWith(prefix), call).toBe(true);
 		const want = rows.filter((row) => row.command === command).flatMap((row) => row.targets);
-		expect(calls[i].slice(prefix.length).trim().split(/\s+/).sort()).toEqual([...want].sort());
+		expect(call.slice(prefix.length).trim().split(/\s+/).sort()).toEqual([...want].sort());
 	});
 });
 
