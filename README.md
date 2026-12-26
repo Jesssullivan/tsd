@@ -247,6 +247,16 @@ workflow. `just test-local` runs the same targets with `bazel --batch` on
 this host. It is local and non-qualifying.
 `docs/RELEASE.md` holds the steps that release a version.
 
+GloriousFlywheel refuses a `MODULE.bazel.lock` that does not match
+`MODULE.bazel`, and `.bazelrc` makes a local run refuse it too. An npm bump
+leaves the lock valid. A TypeScript bump also changes `ts_version` and
+`ts_integrity` in `MODULE.bazel`. After any change to `MODULE.bazel`, write
+the lock again and commit it:
+
+```sh
+bazel --batch build --nobuild --lockfile_mode=update //...
+```
+
 Both consumers today, latranslate and xoxd.ai, take the package as a pnpm
 git dependency pinned to a commit, as below. To move one, change the commit
 in its `package.json` and run `pnpm install` to relock. xoxd.ai's

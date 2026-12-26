@@ -28,3 +28,12 @@ it('TSD-066 the manifest declares svelte as a peer and nothing else for an insta
 	// The Kit helpers are checked against the Kit 3 in devDependencies.
 	expect(pkg.devDependencies['@sveltejs/kit']).toMatch(/^3\./);
 });
+
+// MODULE.bazel names the TypeScript version itself, so MODULE.bazel.lock holds no hash of
+// package.json and an npm bump leaves the lock valid. This keeps the two versions in step.
+it('TSD-071 Bazel compiles with the TypeScript version of package.json', () => {
+	const module = readFileSync(path.join(ROOT, 'MODULE.bazel'), 'utf8');
+	const pkg = JSON.parse(readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+	expect(/^\s*ts_version = "([^"]+)"/m.exec(module)?.[1]).toBe(pkg.devDependencies.typescript);
+	expect(module).not.toMatch(/^\s*ts_version_from\b/m);
+});
